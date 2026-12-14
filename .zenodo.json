@@ -1,0 +1,19 @@
+{
+  "title": "ephemeral-salon-worker",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "description": "Template Cloudflare Worker (Durable Objects SQLite + WebSockets) pour salon de discussion éphémère modéré et sans base externe.",
+  "creators": [
+    {
+      "name": "HZLMaminirinaRH",
+      "orcid": "0009-0009-2048-2688"
+    }
+  ],
+  "keywords": [
+    "cloudflare-workers",
+    "durable-objects",
+    "websocket",
+    "ephemeral-chat",
+    "template"
+  ]
+}

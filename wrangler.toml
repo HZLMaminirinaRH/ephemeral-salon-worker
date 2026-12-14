@@ -1,0 +1,20 @@
+name = "ephemeral-salon-worker"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://hzlmaminirinarh.github.io,http://localhost:8000,http://127.0.0.1:8000"
+TTL_HOURS = "24"
+MAX_MSG_LEN = "450"
+COOLDOWN_MS = "8000"
+REPORT_THRESHOLD = "3"
+PRESENCE_WINDOW_MS = "90000"
+HISTORY_LIMIT = "100"
+
+[[durable_objects.bindings]]
+name = "SALON"
+class_name = "SalonRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SalonRoom"]
