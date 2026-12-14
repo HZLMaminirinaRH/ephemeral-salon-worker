@@ -4,11 +4,26 @@ on:
     branches: [main]
     paths: ["src/**", "wrangler.toml", ".github/workflows/deploy-worker.yml"]
 jobs:
-  deploy:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: cloudflare/wrangler-action@v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --check src/index.js
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: cfg
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MOD: ${{ secrets.MOD_TOKEN }}
+        run: (test -n "$CF" && test -n "$MOD" && echo "ready=true" || echo "ready=false") >> "$GITHUB_OUTPUT"
+      - if: steps.cfg.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           secrets: |
