@@ -1,5 +1,7 @@
 # ephemeral-salon-worker
 
+[[https://zenodo.org/badge/DOI/10.5281/zenodo.25182182.svg]](https://doi.org/10.5281/zenodo.25182182)
+
 Template **Cloudflare Worker** (Durable Objects SQLite + WebSockets) pour créer un salon de discussion éphémère modéré, sans base de données externe.
 
 ## Fonctionnalités
